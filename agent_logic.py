@@ -1,9 +1,10 @@
 import google.generativeai as genai
+import streamlit as st
 
 def plan_tasks(user_input):
-    api_key = "AIzaSyAaC0_gFYS1wcSuL-aQqi08xgoIsSPLR_A"
-    
     try:
+        api_key = st.secrets["GEMINI_API_KEY"]
+        
         genai.configure(api_key=api_key)
         
         model = genai.GenerativeModel('gemini-3-flash-preview')
@@ -14,5 +15,5 @@ def plan_tasks(user_input):
         return response.text
         
     except Exception as e:
-        # Hata mesajını temizle ve kullanıcıya göster
+        # Eğer anahtar bulunamazsa veya bağlantı koparsa hata mesajı döner
         return f"Bağlantı Hatası: {str(e)}"
